@@ -1,2 +1,3 @@
 # zigboot
-zig bootloader
+zig bootloader \
+prolly call it ursa or smthn
