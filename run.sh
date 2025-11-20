@@ -1,11 +1,12 @@
 #! /bin/bash
 
-zig build
+zig build || exit 1
 
-sudo mount -o loop uefi.img mnt/uefi
-sudo mkdir -p mnt/uefi/EFI/BOOT/
-sudo cp zig-out/bin/zigboot.efi mnt/uefi/EFI/BOOT/BOOTX64.EFI
-sudo umount mnt/uefi
+sudo mount -o loop uefi.img mnt/uefi || exit 1
+sudo mkdir -p mnt/uefi/EFI/BOOT/ || exit 1
+sudo cp zig-out/bin/zigboot.efi mnt/uefi/EFI/BOOT/BOOTX64.EFI || exit 1
+
+sudo umount mnt/uefi || exit 1
 
 qemu-system-x86_64 \
   -machine q35 \
