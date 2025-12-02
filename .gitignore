@@ -3,3 +3,4 @@ zig-out/
 *.o
 uefi.img
 mnt/OVMF_VARS.4m.fd
+result
